@@ -9,7 +9,7 @@ CHUNKS = {"A": (256, 32), "B": (512, 64)}  # (chunk_size, chunk_overlap) у то
 LLM_MODEL = "qwen2.5:3b"         # модель Ollama
 OLLAMA_URL = "http://127.0.0.1:11435"  # окремий екземпляр Ollama (моделі на диску D:)
 LLM_NUM_CTX = 4096               # контекстне вікно LLM, токенів
-LLM_NUM_GPU = 0                  # 0 = генерація на CPU (4 ГБ VRAM не вистачає для KV-кешу)
+LLM_NUM_GPU = None               # None = Ollama сама розміщує шари (усі 37 на GPU RTX 3050 4 ГБ); 0 = лише CPU
 
 # Вибір за кроком 6 (eval/retrieval_metrics.csv, графіки 03 і 04):
 RAG_CONFIG = "A"     # A-dense: Hit@5 = 1,00 (A-hybrid лише 0,83)
