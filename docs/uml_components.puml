@@ -2,7 +2,6 @@
 title RAG-рішення, варіант 3: Introduction to Computer Science (OpenStax)\nbge-small-en-v1.5 · A = 256/32, B = 512/64 · dense, TOP_K = 5, τ = 0,70 · qwen2.5:3b
 skinparam componentStyle rectangle
 skinparam shadowing false
-left to right direction
 
 package "Етап індексації (один раз)" {
   artifact "data/document.pdf\n(939 стор.)" as pdf
