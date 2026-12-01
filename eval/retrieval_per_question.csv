@@ -1,0 +1,16 @@
+qid,type,A-bm25,A-dense,A-hybrid,B-bm25,B-dense,B-hybrid
+q01,fact,1,1,1,1,1,1
+q02,fact,1,1,1,2,2,2
+q03,fact,1,1,1,1,2,1
+q04,fact,1,1,1,1,1,1
+q05,definition,6,3,6,6,3,4
+q06,definition,1,1,1,1,2,2
+q07,definition,5,5,6,5,6,5
+q08,multi,1,1,1,1,1,1
+q09,multi,2,4,3,3,3,3
+q10,paraphrase,1,1,1,1,1,1
+q11,paraphrase,8,1,1,10,3,3
+q12,paraphrase,1,5,1,1,1,1
+q13,unanswerable,0,0,0,0,0,0
+q14,unanswerable,0,0,0,0,0,0
+q15,unanswerable,0,0,0,0,0,0
