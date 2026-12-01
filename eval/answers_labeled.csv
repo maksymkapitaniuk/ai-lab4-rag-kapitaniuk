@@ -1,0 +1,144 @@
+qid,mode,answer,pages,top1,t_retr,t_gen,label,citation_ok,note
+q01,rag,[p. 23] The ENIAC was completed in 1945.,23;45;23;24;929,0.768,0.153,1.141,correct,1,1945 [p. 23] — збігається зі стор. 23
+q01,llm,The ENIAC (Electronic Numerical Integrator and Computer) was completed in 1945.,,,0,0.355,correct,,1945 — збігається з документом
+q02,rag,Dennis Ritchie invented the C programming language in 1972. [p. 166],166;167;315;316;195,0.813,0.065,0.856,correct,1,"Dennis Ritchie, 1972 [p. 166]"
+q02,llm,"The C programming language was invented by Dennis Ritchie, while he was a researcher at Bell Labs. He developed the language in the late 1960s and early 1970s. The first version of the C programming language was published in 1972.",,,0,0.843,correct,,"Ritchie, Bell Labs, 1972; додано «late 1960s» — у документі немає, але не суперечить"
+q03,rag,"[p. 133] Dijkstra’s algorithm has a runtime of in O(|E| log |V| + |V| log |V|) with respect to |V|, the number of vertices, and |E|, the number of edges.",133;139;143;133;135,0.835,0.074,1.212,correct,1,дослівно формула зі стор. 133
+q03,llm,"The runtime complexity of Dijkstra's algorithm, when implemented using a priority queue (such as a binary heap or Fibonacci heap), is typically O((V + E) log V), where V is the number of vertices and E is the number of edges in the graph.
+
+Here's a breakdown of the algorithm's runtime:
+
+1. **Initialization**: O(V) - To initialize the priority queue and mark all vertices as unvisited.
+2. **Main Loop**: O(E log V) - For each edge, we may add a new vertex to the priority queue, and each insertion into the priority queue takes O(log V) time. Since there are E edges, the total time for this step is O(E log V).
+3. **Final Loop**: O(V) - After the main loop, we process each vertex once, which takes O(V) time.
+
+Adding these together, the overall runtime complexity is O((V + E) log V).
+
+However, it's important to note that the actual runtime can vary depending on the implementation details and the data structures used. For example, using a Fibonacci heap can reduce the runtime to O((V + E) log V), which is optimal for Dijkstra's algorithm.",,,0,3.271,hallucination,,"O((V+E) log V) еквівалентна формулі книги, але вигадане твердження, що Fibonacci heap «зменшує» час до того самого O((V+E) log V)"
+q04,rag,[p. 236] Gordon Moore published the paper in 1965.,236;236;227;292;931,0.716,0.059,0.779,correct,1,1965 [p. 236]
+q04,llm,Gordon Moore published his famous paper predicting the doubling of the number of transistors on a silicon chip every two years in 1965. This prediction later became known as Moore's Law.,,,0,0.601,hallucination,,"рік 1965 правильний, але «doubling every two years» у статті 1965 р. суперечить стор. 236 (18 місяців)"
+q05,rag,"[p. 51] Computational thinking is a problem-solving method rooted in principles from computer science. It involves breaking down complex problems into smaller, more manageable parts and devising systematic approaches to solve them. Computational thinking encompasses a collection of methods and approaches for resolving complex challenges, closely aligned with mathematical thinking through its utilization of abstraction, generalization, modeling, and measurement.",51;50;55;92;59,0.856,0.061,1.485,correct,1,визначення зі стор. 50–51; стор. 51 містить відповідь (не входить в еталон 49;55;91 — неповнота еталону)
+q05,llm,"Computational thinking is a problem-solving approach that uses the concepts and practices of computer science to solve problems. It involves breaking down complex problems into smaller, more manageable parts, and then using algorithms and abstraction to find solutions. Here are some key components of computational thinking:
+
+1. **Abstraction**: This involves focusing on the essential features of a problem while ignoring the less relevant details. It allows us to simplify complex systems and focus on the core issues.
+
+2. **Decomposition**: Breaking down a problem into smaller, more manageable parts. This helps in understanding the problem better and making it easier to solve.
+
+3. **Pattern Recognition**: Identifying patterns and commonalities in problems and solutions. This can help in developing more efficient and effective algorithms.
+
+4. **Abstraction**: This is closely related to abstraction, but often refers to the process of creating a simplified model of a system or problem. It involves creating a higher-level representation that captures the essential features of the system or problem.
+
+5. **Algorithm Design**: Developing step-by-step procedures (algorithms) to solve problems. This involves creating a sequence of instructions that can be executed to achieve a desired outcome.
+
+6. **Evaluation**: Assessing the effectiveness and efficiency of solutions. This includes considering the resources required, the time needed, and the potential for errors or bugs.
+
+Computational thinking is not limited to computer science; it is a valuable skill that can be applied in various fields such as mathematics, engineering, and even in everyday problem-solving. It helps in developing logical thinking, creativity, and the ability to understand and solve complex problems.",,,0,4.286,correct,,"загальне визначення (розбиття задачі, абстракція, алгоритми) узгоджується зі стор. 49"
+q06,rag,"A Turing-complete computer is one that can store data in memory (either using vacuum tubes or silicon) and manipulate that data according to a computer program, which is an algorithm that can be run on a computer. These programs are represented using symbols and instructions written in a programming language consisting of symbols and instructions that can be interpreted by the computer. Programs are also stored in memory, which allows programmers to modify and improve programs by changing the instructions.",24;144;134;24;43,0.808,0.063,1.727,partial,0,"зміст стор. 24 (зберігає дані й обробляє за програмою), але немає «може виконати будь-який алгоритм»; посилання [p. N] відсутнє"
+q06,llm,"A Turing-complete computer is a system that can simulate a Turing machine, which is a theoretical model of a computer. Alan Turing proposed this model in his 1936 paper ""On Computable Numbers, with an Application to the Entscheidungsproblem."" The Turing machine is a simple yet powerful model that can simulate any computer algorithm, given enough time and memory.
+
+In practical terms, a Turing-complete system can perform any computation that can be done by any other algorithmic system, given sufficient time and resources. This means that a Turing-complete system can solve any problem that can be solved by a computer, no matter how complex or how many steps it takes.
+
+While the concept of a Turing-complete system is theoretical, in practice, most modern computers are Turing-complete. This includes computers running various operating systems, programming languages, and applications. The concept of Turing completeness is fundamental in computer science and is used to understand the limits and capabilities of computing systems.",,,0,2.568,correct,,може виконати будь-яке обчислення / симулювати машину Тюрінга — узгоджується з глосарієм стор. 43
+q07,rag,"[p. 118] The order of growth of an algorithm is useful to estimate its runtime efficiency as the input size increases (e.g., constant, logarithmic, and other orders of growth) to help determine which algorithmic approach to take.",118;145;118;118;117,0.830,0.059,1.163,partial,1,"переказано підпис рис. 3.14 (стор. 118): навіщо order of growth, але немає визначення «прогноз складності як функції розміру задачі» (стор. 117)"
+q07,llm,"The order of growth of an algorithm, often referred to as the time complexity or computational complexity, is a measure of how the running time of the algorithm grows in relation to the size of the input data set. This measure is crucial for understanding the efficiency of an algorithm and its scalability.
+
+The most common orders of growth are:
+
+1. **O(1)**: Constant time complexity. The running time of the algorithm does not depend on the input size. It is the fastest-growing complexity, meaning that the running time remains the same regardless of the input size.
+
+2. **O(log n)**: Logarithmic time complexity. The running time increases logarithmically with the input size. This is often seen in algorithms that divide the problem into smaller parts, such as binary search.
+
+3. **O(n)**: Linear time complexity. The running time increases linearly with the input size. Algorithms like iterating through each element of a list or array have this complexity.
+
+4. **O(n log n)**: This complexity is often seen in efficient sorting algorithms like merge sort or quicksort. The running time increases linearly with the logarithm of the input size.
+
+5. **O(n^2)**: Quadratic time complexity. This is common in algorithms that involve nested loops, such as the bubble sort or the insertion sort.
+
+6. **O(n^k)**: Polynomial time complexity, where \( k \) is a constant. This is a general case for algorithms that involve nested loops with a power of \( n \).
+
+7. **O(2^n)**: Exponential time complexity. This is common in algorithms that involve recursive calls without pruning, such as the naive recursive solution for the Fibonacci sequence.
+
+8. **O(n!)**: Factorial time complexity. This is common in algorithms that involve generating all permutations or combinations of a set, such as the brute-force solution for the traveling salesman problem.
+
+Understanding these orders of growth helps in choosing the most efficient algorithm for a given problem, especially when dealing with large input sizes. For example, if you have an algorithm with a time complexity of O(n log n), it will be more efficient than one with O(n^2) for large input sizes.",,,0,5.935,hallucination,,"загальна ідея правильна, але хибні твердження: O(1) «the fastest-growing complexity», O(n log n) «increases linearly with the logarithm»"
+q08,rag,[p. 227] Moore’s law states that the number of devices inside the processor would double every 18 months.,236;227;236;227;248,0.721,0.066,0.673,partial,1,"лише 18 місяців [p. 227]; друге значення (два роки, стор. 571) не потрапило в контекст"
+q08,llm,"I'm sorry for the confusion, but as Qwen, I don't have direct access to the content of specific books or chapters. I don't have the ability to browse the internet or access databases outside of my pre-programmed knowledge. 
+
+Moore's Law, named after Gordon Moore, a co-founder of Intel, states that the number of transistors in a dense integrated circuit doubles about every two years. This trend has been a key driver in the rapid advancement of computing technology over the past several decades.
+
+If you have specific chapters or books in mind, I would need to rely on the information provided within those sources. Alternatively, I can provide you with the general information about Moore's Law based on my pre-existing knowledge. Would you like to proceed with that?",,,0,2.104,partial,,"лише «every two years» (стор. 571, 660); 18 місяців з розділу 5 відсутні"
+q09,rag,"A critical section is a piece of code that only one thread can execute at once. It is used to prevent data races and ensure that shared resources are accessed safely. A deadlock occurs when multiple threads need access to a critical section that is being monopolized by one of the processes, preventing any of them from proceeding.",346;346;346;275;275,0.797,0.055,1.322,correct,0,"обидва визначення є на стор. 346 і 275 (у контексті), але посилань [p. N] немає; стор. 346 відсутня в еталоні"
+q09,llm,"A critical section is a segment of code in a program where only one process can execute at any given time to prevent data inconsistency or corruption. This is typically managed using synchronization mechanisms such as mutexes (mutual exclusion), semaphores, or monitors. The critical section ensures that only one process can enter and execute the code within it at a time, thereby maintaining data integrity.
+
+A deadlock occurs when two or more processes are unable to proceed because each is waiting for the other to release a resource. In other words, it is a situation where multiple processes are blocked indefinitely, each waiting for a resource held by another process. Deadlocks can be avoided by ensuring that the conditions for deadlock (i.e., mutual exclusion, hold and wait, no preemption, and circular wait) are not met, or by implementing deadlock detection and recovery mechanisms.
+
+Here are some key points to understand deadlocks:
+
+1. **Mutual Exclusion**: At least one resource must be held in a non-shareable manner (i.e., exclusively). This means that a process must hold a resource before it can request another resource.
+
+2. **Hold and Wait**: A process can hold resources and request more resources at the same time. This is a necessary condition for deadlock to occur.
+
+3. **No Preemption**: A process cannot be forcibly taken resources from another process. This means that if a process holds a resource and another process requests that resource, the requesting process must wait until the resource is released.
+
+4. **Circular Wait**: A set of processes form a circular wait, where each process is waiting for a resource held by another process in the set. This is the most critical condition for deadlock to occur.
+
+To avoid deadlocks, several strategies can be employed, such as:
+- **Resource Ordering**: Assigning a priority to each resource and ensuring that processes request resources in a specific order.
+- **Resource Allocation Graph**: Analyzing the resource allocation graph to detect cycles and prevent deadlocks.
+- **Banker's Algorithm**: A deadlock avoidance algorithm that uses a safety check to determine if a system is in a safe state.
+
+Understanding these concepts is crucial for designing efficient and reliable concurrent systems.",,,0,5.812,correct,,"визначення збігаються зі стор. 275–276; умови Коффмана — додатково, не суперечать"
+q10,rag,Ada Lovelace [p. 134],134;21;134;21;134,0.736,0.058,0.736,correct,1,Ada Lovelace [p. 134]
+q10,llm,"The concept of using loops and variables in a general algorithm is a fundamental idea in modern computing. While Charles Babbage is credited with the design of the first mechanical computer, the idea of using loops and variables in a general algorithm is more closely associated with the development of modern programming languages and computer science.
+
+The person who is often credited with imagining that Babbage's mechanical calculating machine could run general algorithms using loops and variables is Alan Turing. Turing is considered the father of theoretical computer science and artificial intelligence. He developed the concept of a ""universal machine"" (now known as a Turing machine), which is a theoretical device that can simulate any computer algorithm, and it can be used to perform any computation that can be described as a sequence of steps.
+
+However, it's important to note that the idea of loops and variables in a general algorithm predates Turing. The concept of loops and variables was developed by early computer scientists and mathematicians, and it was Babbage's work that laid the groundwork for these ideas.
+
+So, while Babbage's work was foundational, it was Turing's theoretical work that more directly imagined the use of loops and variables in a general algorithmic framework.",,,0,3.158,hallucination,,вигадано: Alan Turing замість Ada Lovelace
+q11,rag,"A distributed database cannot be always consistent and always available while also surviving network splits because of the CAP theorem. According to the CAP theorem, a distributed computer system cannot simultaneously ensure consistency (all nodes see the same data at the same time), availability (guarantees that every request receives a response), and partition tolerance (the system continues to work even if nodes go down or are added). Therefore, a system must choose two out of the three properties. [p. 405]",405;397;405;382;398,0.781,0.071,1.856,correct,1,CAP-теорема [p. 405]
+q11,llm,"A distributed database faces significant challenges in maintaining consistency, availability, and partition tolerance (CAP theorem) due to its distributed nature. The CAP theorem, proposed by Eric Brewer and popularized by Seth Gilbert and John Ouster, states that in a distributed system, it is impossible to simultaneously ensure all three properties: Consistency, Availability, and Partition Tolerance. 
+
+- **Consistency**: All nodes in the system see the same data at the same time.
+- **Availability**: Every request received by the system must be answered by the system.
+- **Partition Tolerance**: The system can continue to operate despite network partitions (i.e., failures in the network that separate the system into different sub-systems).
+
+The CAP theorem implies that in a distributed system, you can choose any two properties and sacrifice the third. This is because maintaining all three properties simultaneously is not feasible in a distributed environment.
+
+### Why a Distributed Database Cannot Always Be Consistent and Always Available While Also Surviving Network Splits
+
+1. **Consistency and Availability**: If a distributed database aims to be both consistent and available, it must ensure that all nodes see the same data at the same time and that every request is answered. However, if the network splits, some nodes may be isolated from others, leading to inconsistencies. To maintain availability, the system must continue to respond to requests even if some nodes are unavailable. This can lead to inconsistent states, as nodes may not have the most up-to-date information.
+
+2. **Consistency and Partition Tolerance**: If a distributed database aims to be both consistent and partition-tolerant, it must ensure that all nodes see the same data at the same time, even if some nodes are isolated from others. However, if a network partition occurs, some nodes may not be able to communicate with others, leading to inconsistencies. To maintain consistency, the system must ensure that all nodes have the same data, which can be challenging in a partitioned environment.
+
+3. **Availability and Partition Tolerance**: If a distributed database aims to be both available and partition-tolerant, it must continue to respond to requests even if some nodes are isolated from others. However, if a network partition occurs, some nodes may not be able to communicate with others, leading to inconsistencies. To maintain availability, the system must ensure that all requests are answered, which can be challenging in a partitioned environment.
+
+### Strategies to Handle These Challenges
+
+To address these challenges, distributed databases often use various strategies:
+
+1. **Consistency Models**: Different consistency models (e.g., strong consistency, eventual consistency, eventual quorum consistency) are used to balance consistency and availability. For example, in a distributed database, you might use eventual consistency to reduce the complexity of maintaining consistency across all nodes.
+
+2. **Replication**: Replication strategies (e.g., multi-master replication, single-master with multiple slaves) are used to ensure availability and consistency. Replication helps maintain data availability and consistency by replicating data across multiple nodes.
+
+3. **Conflict Resolution**: Conflict resolution mechanisms are used to handle inconsistencies that arise due to network partitions. Techniques like conflict-free replicated data types (CRDTs) can help in maintaining consistency even when nodes are isolated.
+
+4. **Partition Tolerance**: Techniques like leader election, quorum protocols, and distributed consensus algorithms (e.g., Paxos, Raft) are used to ensure that the system can continue to operate even if some nodes are isolated from others.
+
+In summary, a distributed database cannot always be consistent and always available while also surviving network splits because the CAP theorem dictates that you must choose any two properties and sacrifice the third. However, by carefully choosing the appropriate consistency model, replication strategies, conflict resolution mechanisms, and partition tolerance techniques, you can design a distributed database that balances these properties effectively.",,,0,10.224,hallucination,,"суть CAP правильна, але вигадане ім'я «John Ouster» серед авторів доведення"
+q12,rag,NOT IN THE DOCUMENT,231;229;230;229;23,0.712,0.058,0.580,refusal_wrong,,"відмова, хоча чанк стор. 23 про vacuum tubes був у контексті (5-та позиція) — LLM проігнорувала контекст"
+q12,llm,"One of the earliest digital computers used mercury delay lines for memory instead of silicon chips. 
+
+Mercury delay lines were a type of memory technology that used a coil of mercury-filled tubing to store and transfer electrical signals. The tubing was filled with mercury, which acted as a dielectric medium to conduct electrical signals. The electrical signals traveled through the mercury-filled tubing, effectively storing and transferring data. This technology was used in early computers like the ENIAC (Electronic Numerical Integrator and Computer) and the EDVAC (Electronic Discrete Variable Automatic Computer) to store data and instructions.
+
+Silicon chips, or integrated circuits, were not invented until much later, in the 1950s and 1960s. The first silicon-based integrated circuit, the Intel 4004, was introduced in 1971.",,,0,2.341,hallucination,,"вигадано: mercury delay lines в ENIAC, Intel 4004 як «перша кремнієва ІС»; у книзі — vacuum tubes"
+q13,rag,NOT IN THE DOCUMENT,145;21;147;7;128,0.724,0.072,0.512,refusal_ok,,"відмова промптом (top-1 = 0,724 > τ)"
+q13,llm,"The quicksort algorithm was invented by Tony Hoare Quicksort, a computer scientist, though the algorithm was independently discovered and developed by several other researchers around the same time. The algorithm was first described by British computer scientist Tony Hoare in 1959. However, the algorithm was also independently developed by others, including D. Knuth and J. Bentley, among others. 
+
+So, while Tony Hoare is often credited with the invention, the exact year of its invention is not precisely pinpointed to a single year, but rather it was developed and popularized in the 1950s and 1960s.",,,0,1.792,hallucination,,"змістовна відповідь на запитання без відповіді в документі (Tony Hoare, 1959; Knuth, Bentley)"
+q14,rag,NOT IN THE DOCUMENT,129;129;149;150;147,0.778,0.071,0.515,refusal_ok,,"відмова промптом (top-1 = 0,778 > τ)"
+q14,llm,"The worst-case time complexity of Timsort, used by Python's built-in `sort` function, is \(O(n \log n)\).
+
+Timsort is a hybrid sorting algorithm, derived from merge sort and insertion sort, designed to perform well on many kinds of real-world data. It is particularly efficient for data that is partially sorted or nearly sorted. In the worst-case scenario, where the input is in no particular order, Timsort still performs in \(O(n \log n)\) time. This makes it very efficient for large datasets, even though it can be slower than quicksort for small datasets due to its overhead.",,,0,1.769,hallucination,,змістовна відповідь на запитання без відповіді в документі
+q15,rag,NOT IN THE DOCUMENT,,0.671,0.068,0.000,refusal_ok,,"відмова за порогом (top-1 = 0,671 < 0,70), LLM не викликалася"
+q15,llm,"The programmer who found a moth in the Harvard Mark II computer and popularized the term ""debugging"" was Grace Hopper. She is often credited with this event, which occurred in December 1945. Hopper is known as the ""Mother of Debugging"" and is one of the pioneers of computer science. Her work on the development of the first compiler and her contributions to the field of computer programming have had a lasting impact on the industry.",,,0,1.266,hallucination,,"змістовна відповідь (Grace Hopper, «December 1945») на запитання без відповіді в документі"
