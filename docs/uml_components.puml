@@ -1,0 +1,51 @@
+@startuml uml_components
+title RAG-рішення, варіант 3: Introduction to Computer Science (OpenStax)\nbge-small-en-v1.5 · A = 256/32, B = 512/64 · dense, TOP_K = 5, τ = 0,70 · qwen2.5:3b
+skinparam componentStyle rectangle
+skinparam shadowing false
+left to right direction
+
+package "Етап індексації (один раз)" {
+  artifact "data/document.pdf\n(939 стор.)" as pdf
+  component "src/ingest.py\nload_pages()" as ingest
+  artifact "data/pages.json\n(937 стор., 512 763 ток.)" as pages
+  component "src/chunking.py\nmake_chunks()\nRecursiveCharacterTextSplitter" as chunking
+  artifact "data/chunks_A.json (2625)\ndata/chunks_B.json (1502)" as chunks
+  component "src/index.py\nget_embeddings(), load_store()\nInMemoryVectorStore" as index
+  database "index/A.json\nindex/B.json" as store
+}
+
+package "Етап відповіді на запитання" {
+  component "src/config.py\nRAG_CONFIG = 'A', RETR_METHOD = 'dense'\nTOP_K = 5, THRESHOLD = 0.70" as config
+  component "src/rag.py\nRetriever.search(), ask()\nrag_chain = rag_prompt | llm | StrOutputParser()" as rag
+  component "src/eval_retrieval.py\nload_questions(), tokenize()\nbm25_ranking(), rrf(), hit_at_k()" as evalr
+  component "src/experiment.py\nЕ1: MMR (fetch_k = 20, λ = 0,5)" as exp
+  component "src/eval_answers.py\nanswer_metrics()" as evala
+  artifact "eval/questions.csv" as questions
+  artifact "eval/answers.csv\neval/answers_labeled.csv" as answers
+}
+
+node "BAAI/bge-small-en-v1.5\n(sentence-transformers, CPU)\nd = 384, max_seq_length = 512" as emb
+node "Ollama :11435\nqwen2.5:3b\ntemperature = 0, seed = 3, num_ctx = 4096" as llm
+
+pdf --> ingest
+ingest --> pages
+pages --> chunking
+chunking --> chunks
+chunks --> index
+index --> store
+index ..> emb : embed_documents()
+
+questions --> evalr
+store --> evalr
+chunks --> evalr
+evalr ..> emb : embed_query()
+config --> rag
+store --> rag
+chunks --> rag : BM25 для hybrid
+evalr --> rag : load_questions(), rrf()
+rag ..> emb : embed_query()
+rag ..> llm : rag_chain.invoke()
+rag --> answers
+answers --> evala
+rag --> exp : Retriever.search(method='mmr')
+@enduml

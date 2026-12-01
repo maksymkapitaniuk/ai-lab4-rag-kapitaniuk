@@ -1,0 +1,35 @@
+@startuml uml_sequence
+title Один виклик ask() — конфігурація A, dense-пошук, TOP_K = 5, τ = 0,70
+skinparam shadowing false
+autonumber
+
+actor "Користувач / rag.py ~__main~__" as user
+participant "ask()\nsrc/rag.py" as ask
+participant "Retriever.search()\nsrc/rag.py" as ret
+participant "HuggingFaceEmbeddings\nBAAI/bge-small-en-v1.5" as emb
+database "InMemoryVectorStore\nindex/A.json (2625 чанків)" as store
+participant "rag_chain\nrag_prompt | llm | StrOutputParser()" as chain
+participant "ChatOllama\nqwen2.5:3b (:11435)" as llm
+
+user -> ask : ask(question, retriever, k=5, threshold=0.70, method="dense")
+ask -> ret : search(question, k=5, "dense")
+ret -> emb : embed_query(question)
+emb --> ret : вектор q (384, нормований)
+ret -> store : similarity_search_with_score_by_vector(q, k=K_MAX=10)
+store --> ret : 10 пар (Document, cos)
+opt Е1: method = "mmr" (src/experiment.py)
+  ret -> store : max_marginal_relevance_search_by_vector(q, k=5, fetch_k=20, lambda_mult=0.5)
+  store --> ret : 5 Document (релевантні й різні)
+end
+ret --> ask : 5 чанків [{chunk_id, page, text}], top1 = cos першого
+alt top1 < THRESHOLD (0,70)
+  ask --> user : "NOT IN THE DOCUMENT", pages=[], t_gen = 0
+else top1 >= 0,70
+  ask -> ask : format_docs(chunks) → "[p. N] текст" × 5 (≈1280 ток.)
+  ask -> chain : invoke({context, question})
+  chain -> llm : SYSTEM + "Context: ... Question: ..." (temperature=0, seed=3, num_ctx=4096)
+  llm --> chain : відповідь з посиланнями [p. N]
+  chain --> ask : текст (StrOutputParser)
+  ask --> user : (text, pages, t_retr ≈ 0,065 с, t_gen ≈ 0,86 с (медіана, GPU), top1)
+end
+@enduml
