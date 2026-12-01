@@ -1,0 +1,24 @@
+== A: What is a binary search tree?
+0.907  стор. 103  'Binary Search Trees \nA binary search tree is a kind of tree data structure often'
+0.822  стор. 138  'balanced binary search tree introduces additional properties that ensure that th'
+0.815  стор. 127  'This process can be repeated until we have found the expected location of the ta'
+== A: How does virtual memory work?
+0.792  стор. 300  '• Memory sharing improves the performance of the system because the data is not '
+0.781  стор. 281  'Memory managers use the heap approach when the allocation and release of memory '
+0.757  стор. 278  'another, so memory allocation is done only once. \nWith respect to memory, virtua'
+== A: What is the waterfall model in software engineering?
+0.886  стор. 467  '• Waterfall model \n• V-model \n• Incremental model \n• Prototyping model \n• Spiral'
+0.816  стор. 468  'Figure 9.8 In the waterfall model, one step of the software development process '
+0.798  стор. 467  'engineering action of the Quality Management umbrella activity could be pulled t'
+== B: What is a binary search tree?
+0.850  стор. 127  'Searching \nSearching is the problem of retrieving a target element from a collec'
+0.819  стор. 103  'priority queues by organizing elements in a hierarchy rather than in a line. \nTr'
+0.798  стор. 104  'sub-node of D which is at the middle of the list of letters (A, B, C) that is on'
+== B: How does virtual memory work?
+0.789  стор. 300  '• Memory sharing improves the performance of the system because the data is not '
+0.766  стор. 278  'With respect to memory, virtualization is a technique that gives an application '
+0.746  стор. 281  'Allocating the data in a tree-based data structure called a heap is heap allocat'
+== B: What is the waterfall model in software engineering?
+0.831  стор. 468  'Figure 9.8 In the waterfall model, one step of the software development process '
+0.825  стор. 467  'but not iterative or agile. The Unified Process (UP) model was the first traditi'
+0.781  стор. 503  'user story generic explanation aimed at the user to tell them how a software fea'
