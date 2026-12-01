@@ -1,0 +1,16 @@
+qid,question,pages,type,reference_answer
+q01,When was the ENIAC computer completed?,23;45,fact,у 1945 році
+q02,Who invented the C programming language and in what year?,166,fact,"Dennis Ritchie (Bell Labs), 1972"
+q03,What is the runtime of Dijkstra's algorithm?,133,fact,"O(|E| log |V| + |V| log |V|), де |V| – кількість вершин, |E| – кількість ребер"
+q04,In what year did Gordon Moore publish the paper predicting how the number of devices inside a processor would grow?,236,fact,"у 1965 році (Gordon Moore, співзасновник Intel)"
+q05,What is computational thinking?,49;55;91,definition,"процес розв'язання задач на основі принципів комп'ютерних наук: розбиття складної задачі на менші частини, пошук закономірностей, абстрагування, побудова алгоритму"
+q06,What is a Turing-complete computer?,24;43,definition,"комп'ютер, який зберігає дані в пам'яті й обробляє їх за програмою (алгоритмом) і здатен виконати будь-який алгоритм; такими є і ENIAC, і сучасні комп'ютери"
+q07,What is the order of growth of an algorithm?,117;140,definition,"геометричний прогноз часової або просторової складності алгоритму як функції розміру задачі (наприклад, стала, лінійна)"
+q08,How often does the number of transistors double according to Moore's law in the different chapters of the book?,227;236;571;660,multi,"у розділі 5 – кожні 18 місяців; у розділі 11 – приблизно кожні два роки"
+q09,What is a critical section and when does a deadlock occur?,275;276;295,multi,"критична секція – фрагмент коду, який одночасно може виконувати лише один потік (результат взаємного виключення); дедлок – коли набір потоків заблоковано назавжди, бо вони чекають один на одного, щоб звільнити ресурси"
+q10,Which person imagined that Babbage's mechanical calculating machine could run general algorithms using loops and variables?,134,paraphrase,"Ada Lovelace (Analytical Engine Чарльза Беббіджа)"
+q11,Why can a distributed database not be always consistent and always available while also surviving network splits?,405;424,paraphrase,"через теорему CAP: розподілена система не може одночасно гарантувати узгодженість, доступність і стійкість до розділення мережі"
+q12,What did one of the earliest digital computers use for memory instead of silicon chips?,23;24;43,paraphrase,"вакуумні лампи (vacuum tubes) – пристрої, подібні до лампочки; увімкнена = 1, вимкнена = 0 (ENIAC)"
+q13,Who invented the quicksort algorithm and in what year?,,unanswerable,
+q14,What is the worst-case time complexity of Timsort used by Python's built-in sort?,,unanswerable,
+q15,Which programmer found a moth in the Harvard Mark II computer and popularized the term debugging?,,unanswerable,
