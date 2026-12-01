@@ -1,0 +1,128 @@
+commit 8a08e502b233dc92a8df2b62a4db9f14dc62add2
+Author: Капітанюк Максим <maksym.kapitaniuk.dev@gmail.com>
+Date:   01.12.2026 10:23
+
+    крок 1: структура проєкту та параметри варіанта
+
+ .gitignore       |  4 ++++
+ README.md        | 41 +++++++++++++++++++++++++++++++++++++++++
+ requirements.txt | 12 ++++++++++++
+ src/config.py    | 16 ++++++++++++++++
+ 4 files changed, 73 insertions(+)
+
+commit 6954628e8a09b0a7c096be0c8349377e37b5a977
+Author: Капітанюк Максим <maksym.kapitaniuk.dev@gmail.com>
+Date:   01.12.2026 10:24
+
+    крок 2: вилучення тексту і статистика токенів
+
+ .gitignore                             |   1 +
+ data/pages.json                        |   1 +
+ reports/figures/01_tokens_per_page.png | Bin 0 -> 28513 bytes
+ src/ingest.py                          |  38 +++++++++++++++++++++++++++++++++
+ 4 files changed, 40 insertions(+)
+
+commit d7420d0aacc95436a115f421a1be79243e994955
+Author: Капітанюк Максим <maksym.kapitaniuk.dev@gmail.com>
+Date:   01.12.2026 10:25
+
+    крок 3: чанкінг A і B
+
+ data/chunks_A.json                   |   1 +
+ data/chunks_B.json                   |   1 +
+ reports/figures/02_chunk_lengths.png | Bin 0 -> 31387 bytes
+ src/chunking.py                      |  42 +++++++++++++++++++++++++++++++++++
+ 4 files changed, 44 insertions(+)
+
+commit 1a718bbc1ea7eb2aeb84dd6842d0dc26605214e4
+Author: Капітанюк Максим <maksym.kapitaniuk.dev@gmail.com>
+Date:   01.12.2026 10:34
+
+    крок 4: векторний індекс і час індексації
+
+ eval/indexing_time.csv               |   6 +++
+ reports/figures/08_indexing_time.png | Bin 0 -> 44313 bytes
+ reports/trial_queries.txt            |  24 +++++++++++
+ src/index.py                         |  80 +++++++++++++++++++++++++++++++++++
+ 4 files changed, 110 insertions(+)
+
+commit 3bd8ee45b267167e816ab51c1428c710fcbd95ac
+Author: Капітанюк Максим <maksym.kapitaniuk.dev@gmail.com>
+Date:   01.12.2026 10:34
+
+    крок 5: еталонні запитання і прогноз
+
+ README.md          | 22 ++++++++++++++++++++++
+ eval/questions.csv | 16 ++++++++++++++++
+ 2 files changed, 38 insertions(+)
+
+commit c63ad14fe19737f5470d685b88fa3f6979226a9a
+Author: Капітанюк Максим <maksym.kapitaniuk.dev@gmail.com>
+Date:   01.12.2026 10:36
+
+    крок 6: метрики пошуку, вибір k і порогу
+
+ README.md                          |  41 ++++++++++++-
+ eval/retrieval_metrics.csv         |   7 +++
+ eval/retrieval_per_question.csv    |  16 ++++++
+ reports/figures/03_hit_at_k.png    | Bin 0 -> 58497 bytes
+ reports/figures/04_top1_scores.png | Bin 0 -> 42959 bytes
+ src/config.py                      |   7 ++-
+ src/eval_retrieval.py              | 115 +++++++++++++++++++++++++++++++++++++
+ 7 files changed, 183 insertions(+), 3 deletions(-)
+
+commit 530b23a58368b3863b0f1b994a79d550a7d9234d
+Author: Капітанюк Максим <maksym.kapitaniuk.dev@gmail.com>
+Date:   01.12.2026 11:04
+
+    крок 7: RAG-ланцюжок і відповіді
+
+ README.md        |   5 +-
+ eval/answers.csv | 144 +++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ src/config.py    |   2 +-
+ src/rag.py       |  90 ++++++++++++++++++++++++++++++++++
+ 4 files changed, 238 insertions(+), 3 deletions(-)
+
+commit e8731671273f061168794769b229a078e750ce48
+Author: Капітанюк Максим <maksym.kapitaniuk.dev@gmail.com>
+Date:   01.12.2026 11:04
+
+    крок 8: розмітка, метрики відповідей, експеримент
+
+ README.md                                |  50 +++++++++++
+ eval/answer_metrics.csv                  |   3 +
+ eval/answers_labeled.csv                 | 144 +++++++++++++++++++++++++++++++
+ eval/answers_mmr.csv                     |  16 ++++
+ eval/answers_mmr_labeled.csv             |  16 ++++
+ eval/e1_answers.csv                      |   3 +
+ eval/e1_retrieval.csv                    |  13 +++
+ reports/figures/05_answer_labels.png     | Bin 0 -> 20704 bytes
+ reports/figures/06_latency.png           | Bin 0 -> 13299 bytes
+ reports/figures/09_mmr_retrieval.png     | Bin 0 -> 94787 bytes
+ reports/figures/10_mmr_answer_labels.png | Bin 0 -> 20915 bytes
+ src/eval_answers.py                      |  55 ++++++++++++
+ src/experiment.py                        | 112 ++++++++++++++++++++++++
+ 13 files changed, 412 insertions(+)
+
+commit d249070eaaa58e24d424f8f51b7dc39a06bcd556
+Author: Капітанюк Максим <maksym.kapitaniuk.dev@gmail.com>
+Date:   01.12.2026 11:05
+
+    крок 9: аналіз помилок і висновки
+
+ README.md | 65 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 65 insertions(+)
+
+commit 365a91981ab495a54418c6cefea172434d40f0e1
+Author: Капітанюк Максим <maksym.kapitaniuk.dev@gmail.com>
+Date:   01.12.2026 11:06
+
+    крок 10: UML-діаграми та історія комітів
+
+ README.md                          |  26 +++++++++++++++++++
+ docs/uml_components.puml           |  51 +++++++++++++++++++++++++++++++++++++
+ docs/uml_sequence.puml             |  35 +++++++++++++++++++++++++
+ reports/figures/uml_components.png | Bin 0 -> 59522 bytes
+ reports/figures/uml_sequence.png   | Bin 0 -> 61390 bytes
+ src/git_timeline.py                |  23 +++++++++++++++++
+ 6 files changed, 135 insertions(+)
